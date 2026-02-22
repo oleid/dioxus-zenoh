@@ -1,0 +1,20 @@
+[package]
+name = "dioxus-zenoh"
+version = "0.1.0"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+dioxus = { version = "0.7.1", features = ["router", "fullstack"] }
+zenoh = { version = "1", optional = true }
+tokio = {  version = "1", optional = true}
+axum = {  version = "0.8", optional = true }
+
+
+[features]
+default = ["web"]
+web = ["dioxus/web"]
+desktop = ["dioxus/desktop"]
+mobile = ["dioxus/mobile"]
+server = ["dioxus/server", "dep:zenoh", "dep:tokio", "dep:axum"]
